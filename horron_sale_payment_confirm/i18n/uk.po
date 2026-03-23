@@ -1,0 +1,47 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* sale_payment_confirm
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 16.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2024-01-01 00:00+0000\n"
+"PO-Revision-Date: 2024-01-01 00:00+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Language: uk\n"
+"Plural-Forms: nplurals=4; plural=(n % 1 == 0 && n % 10 == 1 && n % 100 != 11 ? 0 : n % 1 == 0 && n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 12 || n % 100 > 14) ? 1 : n % 1 == 0 && (n % 10 ==0 || (n % 10 >=5 && n % 10 <=9) || (n % 100 >=11 && n % 100 <=14 )) ? 2: 3);\n"
+
+#. module: sale_payment_confirm
+#: model:ir.model.fields,field_description:horron_sale_payment_confirm.field_sale_order__payment_confirmed
+msgid "OP"
+msgstr "ОП"
+
+#. module: sale_payment_confirm
+#: model:ir.model.fields,field_description:horron_sale_payment_confirm.field_sale_order__without_payment
+msgid "BO"
+msgstr "БО"
+
+#. module: sale_payment_confirm
+#: model:ir.model.fields,help:horron_sale_payment_confirm.field_sale_order__payment_confirmed
+msgid "Payment Confirmed"
+msgstr "Оплата підтверджена"
+
+#. module: sale_payment_confirm
+#: model:ir.model.fields,help:horron_sale_payment_confirm.field_sale_order__without_payment
+msgid "Without Payment"
+msgstr "Без оплати"
+
+#. module: sale_payment_confirm
+#: model:ir.actions.server,name:horron_sale_payment_confirm.action_sale_order_toggle_payment_confirmed
+msgid "Toggle: Payment Confirmed (OP)"
+msgstr "Перемкнути: Оплата підтверджена (ОП)"
+
+#. module: sale_payment_confirm
+#: model:ir.actions.server,name:horron_sale_payment_confirm.action_sale_order_toggle_without_payment
+msgid "Toggle: Without Payment (BO)"
+msgstr "Перемкнути: Без оплати (БО)"

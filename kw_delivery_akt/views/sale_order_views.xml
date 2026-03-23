@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="kw_delivery_akt_sale_order_form" model="ir.ui.view">
+        <field name="name">kw.sale.order.form (kw_delivery_akt)</field>
+        <field name="inherit_id" ref="sale.view_order_form"/>
+        <field name="model">sale.order</field>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='payment_term_id']" position="after">
+                    <field name="kw_subquantity" />
+                    <field name="passport"/>
+                    <field name="reklama"/>
+            </xpath>
+            <xpath expr="//group[@name='sale_shipping']" position="inside">
+                    <field name="delivery_note" />
+                    <field name="manufacturing_note" />
+                    <field name="packing_note" />
+            </xpath>
+            <xpath expr="//field[@name='partner_id']" position="after">
+                    <field name="is_private_order" />
+                    <field name="commitment_date" />
+            </xpath>
+        </field>
+    </record>
+    <record id="kw_delivery_akt_sale_order_tree" model="ir.ui.view">
+        <field name="name">kw.sale.order.tree (kw_delivery_akt)</field>
+        <field name="inherit_id" ref="sale.view_quotation_tree_with_onboarding"/>
+        <field name="model">sale.order</field>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='partner_id']" position="after">
+                    <field name="kw_subquantity"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

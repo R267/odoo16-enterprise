@@ -1,0 +1,626 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<odoo>
+    <template id="kw_delivery_second_akt_template">
+        <t t-call="web.basic_layout">
+            <div class="page">
+<!--                <table width="100%" cellpadding="0" cellspacing="0">-->
+<!--                    <tr>-->
+<!--                        <td width="100%" align="center" valign="top">-->
+<!--                            <h5>-->
+<!--                                <b>Заказ-->
+<!--                                    <span t-field="doc.origin"/>-->
+<!--                                </b>-->
+<!--                            </h5>-->
+<!--                        </td>-->
+<!--                   </tr>-->
+<!--                </table>-->
+                <table width="100%" cellpadding="0" cellspacing="0">
+                    <tr>
+                        <td style="width: 60%; padding: 5px; " align="left">
+<!--                            <b>Дата виробництва</b>-->
+                             <h5>
+                                <b>Заказ
+                                    <span t-field="doc.origin"/>
+                                </b>
+                            </h5>
+                        </td>
+                        <td style="width: 40%; " align="center">
+                            <span t-field="doc.date_deadline"/>
+                        </td>
+                    </tr>
+<!--                    <tr>-->
+<!--                        <td colspan="3" align="center">-->
+<!--                            <t t-if="doc.sale_id.passport">Паспорт якості</t><t t-if="doc.sale_id.passport and doc.sale_id.reklama">, </t><t t-if="doc.sale_id.reklama">Реклама-специфікація</t>-->
+<!--                        </td>-->
+<!--                    </tr>-->
+                </table>
+<!--                <table width="100%" cellpadding="0" cellspacing="0">-->
+<!--                    <tr>-->
+<!--                        <td style="width: 50%; padding: 10px;" align="center">-->
+<!--                            <b>-->
+<!--                                <span t-field="doc.partner_id.name"/>-->
+<!--                                <span t-field="doc.kw_amount_residual"/>-->
+<!--                                <span t-field="doc.delivery_note"/>-->
+<!--                                <t t-if="doc.is_private_order">-->
+<!--                                    Приватне Замовлення-->
+<!--                                </t>-->
+<!--                            </b>-->
+<!--                        </td>-->
+<!--                    </tr>-->
+<!--                </table>-->
+<!--                <style>-->
+<!--                    .report-divider {-->
+<!--                    border-top: 2px dashed #ccc;-->
+<!--                    margin: 20px 0;-->
+<!--                    padding: 0;-->
+<!--                    }-->
+<!--                    .max-font {-->
+<!--                    font-size: 1.5em;-->
+<!--                    line-height: 1.2em;-->
+<!--                    font-weight: 400;-->
+<!--                    }-->
+<!--                </style>-->
+<!--                <div class="report-divider"/>-->
+
+                <table width="100%" cellpadding="0" cellspacing="0">
+                    <tr>
+                        <td style="width: 50%; padding: 10px;" align="center">
+                            <b>
+                                <span t-field="doc.partner_id.name"/>
+                                <span t-field="doc.kw_amount_residual"/>
+                            </b>
+
+                        </td>
+                        <td style="width: 50%; " align="center">
+                            <t t-if="doc.sale_id.passport">Паспорт якості</t><t t-if="doc.sale_id.passport and doc.sale_id.reklama">, </t><t t-if="doc.sale_id.reklama">Реклама-специфікація</t>
+                            <b>
+                                <div t-field="doc.packing_note"/>
+                            </b>
+                        </td>
+                    </tr>
+                </table>
+<!--                <div class="report-divider"/>-->
+                <table width="100%" cellpadding="0" cellspacing="0">
+                    <tr>
+                        <td style="width: 16%; white-space: nowrap; font-family: Arial, sans-serif;"
+                            class="text-center">
+                            <b>Кількість, шт.</b>
+                        </td>
+                        <td style="width: 50%; font-family: Arial, sans-serif;"
+                            class="text-center">
+                            <b>Смак</b>
+                        </td>
+                        <td style="width: 16%; white-space: nowrap; font-family: Arial, sans-serif;"
+                            class="text-center">
+                            <b>Ціна</b>
+                        </td>
+                        <td style="width: 18%; white-space: nowrap; font-family: Arial, sans-serif;"
+                            class="text-center">
+                            <b>Сума, грн.</b>
+                        </td>
+                    </tr>
+                </table>
+<!--                <table width="100%" cellpadding="0" cellspacing="0">-->
+<!--                    <t t-set="sub_quantity" t-value="0"/>-->
+<!--                    <t t-set="sub_amount" t-value="0"/>-->
+<!--                    <t t-foreach="doc.move_ids_without_package" t-as="line">-->
+<!--                        <t t-set="sub_quantity"-->
+<!--                           t-value="sub_quantity + line.product_uom_qty"/>-->
+<!--                        <t t-set="sub_amount"-->
+<!--                           t-value="sub_amount + line.kw_summ_line"/>-->
+<!--                        <tr>-->
+<!--                            <td style="width: 16%; white-space: nowrap; font-family: Arial, sans-serif; padding: 5px;"-->
+<!--                                align="right">-->
+<!--                                <b>-->
+<!--                                    <span t-field="line.product_uom_qty"-->
+<!--                                          style="text-indent:10px"/>-->
+<!--                                </b>-->
+<!--                            </td>-->
+<!--                            <td style="width: 50%; white-space: nowrap; font-family: Arial, sans-serif; padding: 5px;"-->
+<!--                                align="left">-->
+<!--                                <b>-->
+<!--                                    <span t-field="line.product_id.name"-->
+<!--                                          style="text-indent:10px"/>-->
+<!--                                </b>-->
+<!--                            </td>-->
+<!--                            <td style="width: 16%; white-space: nowrap; font-family: Arial, sans-serif;"-->
+<!--                                class="text-right" align="center">-->
+<!--                                <span t-field="line.kw_price_line"-->
+<!--                                      style="text-indent:10px"/>-->
+<!--                            </td>-->
+<!--                            <td style="width: 18%; white-space: nowrap; font-family: Arial, sans-serif;"-->
+<!--                                class="text-right" align="center">-->
+<!--                                <span t-field="line.kw_summ_line"-->
+<!--                                      style="text-indent:10px"/>-->
+<!--                            </td>-->
+<!--                        </tr>-->
+<!--                    </t>-->
+<!--                </table>-->
+                <table width="100%" cellpadding="0" cellspacing="0">
+                    <t t-set="sub_quantity" t-value="0"/>
+                    <t t-set="sub_amount" t-value="0"/>
+
+                    <t t-foreach="doc.move_ids_without_package.mapped('product_id.categ_id')" t-as="categ">
+                        <tr>
+                            <td colspan="4"><strong><t t-esc="categ.name"/></strong></td>
+                        </tr>
+                        <t t-foreach="doc.move_ids_without_package.filtered(lambda l: l.product_id.categ_id == categ)" t-as="line">
+                            <tr>
+                                <td style="width: 16%; white-space: nowrap; font-family: Arial, sans-serif; padding: 5px;" align="right">
+                                    <b>
+                                        <span t-field="line.product_uom_qty" style="text-indent:10px"/>
+                                    </b>
+                                </td>
+                                <td style="width: 50%; white-space: nowrap; font-family: Arial, sans-serif; padding: 5px;" align="left">
+                                    <b>
+                                        <span t-field="line.product_id.name" style="text-indent:10px"/>
+                                    </b>
+                                </td>
+                                <td style="width: 16%; white-space: nowrap; font-family: Arial, sans-serif;" class="text-right" align="center">
+                                    <span t-field="line.kw_price_line" style="text-indent:10px"/>
+                                </td>
+                                <td style="width: 18%; white-space: nowrap; font-family: Arial, sans-serif;" class="text-right" align="center">
+                                    <span t-field="line.kw_summ_line" style="text-indent:10px"/>
+                                </td>
+                            </tr>
+
+                            <t t-set="sub_quantity" t-value="sub_quantity + line.product_uom_qty"/>
+                            <t t-set="sub_amount" t-value="sub_amount + line.kw_summ_line"/>
+                        </t>
+
+                        <tr>
+                            <td align="right" style="width: 16%; white-space: nowrap; font-family: Arial, sans-serif; padding: 5px;" ><t t-esc="sum(doc.move_ids_without_package.filtered(lambda l: l.product_id.categ_id == categ).mapped('product_qty'))"/></td>
+                            <td colspan="2">Підсумок по категорії: <strong><t t-esc="categ.name"/></strong></td>
+                            <td align="center"><t t-esc="sum(doc.move_ids_without_package.filtered(lambda l: l.product_id.categ_id == categ).mapped('kw_summ_line'))"/></td>
+                        </tr>
+                    </t>
+                </table>
+
+                <table width="100%" cellpadding="0" cellspacing="0">
+                    <tr>
+                        <td style="width: 16%; white-space: nowrap;"
+                            align="center">
+                            <b>
+                                <span t-raw="sub_quantity"
+                                      style="text-indent:10px"/>
+                            </b>
+                        </td>
+                        <td style="width: 50%; white-space: nowrap;"
+                            align="center">
+                            Всього
+                        </td>
+                        <td style="width: 16%; white-space: nowrap;"
+                            class="text-right" align="center">
+                        </td>
+                        <td style="width: 18%; white-space: nowrap;"
+                            class="text-right" align="center">
+                            <span t-raw="sub_amount"
+                                  style="text-indent:10px"/>
+                        </td>
+                    </tr>
+                </table>
+<!--                <table width="100%" cellpadding="0" cellspacing="0">-->
+<!--                    <tr>-->
+<!--                        <td width="100%" align="center">-->
+<!--                            <b>-->
+<!--                                <span t-field="doc.packing_note"/>-->
+<!--                            </b>-->
+<!--                        </td>-->
+<!--                    </tr>-->
+<!--                </table>-->
+            </div>
+        </t>
+    </template>
+    <template id="kw_delivery_akt_template">
+        <t t-call="web.basic_layout">
+            <div class="page">
+<!--                <table width="100%" cellpadding="0" cellspacing="0">-->
+<!--                    <tr>-->
+<!--                        <td width="100%" align="center" valign="top">-->
+<!--                            <h5>-->
+<!--                                <b>Заказ-->
+<!--                                    <span t-field="doc.origin"/>-->
+<!--                                </b>-->
+<!--                            </h5>-->
+<!--                        </td>-->
+<!--                   </tr>-->
+<!--                </table>-->
+                <table width="100%" cellpadding="0" cellspacing="0">
+                    <tr>
+                        <td style="width: 60%; padding: 5px; " align="left">
+<!--                            <b>Дата виробництва</b>-->
+                             <h5>
+                                <b>Заказ
+                                    <span t-field="doc.origin"/>
+                                </b>
+                            </h5>
+                        </td>
+                        <td style="width: 40%; " align="center">
+                            <span t-field="doc.date_deadline"/>
+                        </td>
+                    </tr>
+<!--                    <tr>-->
+<!--                        <td colspan="3" align="center">-->
+<!--                            <t t-if="doc.sale_id.passport">Паспорт якості</t><t t-if="doc.sale_id.passport and doc.sale_id.reklama">, </t><t t-if="doc.sale_id.reklama">Реклама-специфікація</t>-->
+<!--                        </td>-->
+<!--                    </tr>-->
+                </table>
+<!--                <table width="100%" cellpadding="0" cellspacing="0">-->
+<!--                    <tr>-->
+<!--                        <td style="width: 50%; padding: 10px;" align="center">-->
+<!--                            <b>-->
+<!--                                <span t-field="doc.partner_id.name"/>-->
+<!--                                <span t-field="doc.kw_amount_residual"/>-->
+<!--                                <span t-field="doc.delivery_note"/>-->
+<!--                                <t t-if="doc.is_private_order">-->
+<!--                                    Приватне Замовлення-->
+<!--                                </t>-->
+<!--                            </b>-->
+<!--                        </td>-->
+<!--                    </tr>-->
+<!--                </table>-->
+<!--                <style>-->
+<!--                    .report-divider {-->
+<!--                    border-top: 2px dashed #ccc;-->
+<!--                    margin: 20px 0;-->
+<!--                    padding: 0;-->
+<!--                    }-->
+<!--                    .max-font {-->
+<!--                    font-size: 1.5em;-->
+<!--                    line-height: 1.2em;-->
+<!--                    font-weight: 400;-->
+<!--                    }-->
+<!--                </style>-->
+<!--                <div class="report-divider"/>-->
+
+                <table width="100%" cellpadding="0" cellspacing="0">
+                    <tr>
+                        <td style="width: 50%; padding: 10px;" align="center">
+                            <b>
+                                <span t-field="doc.partner_id.name"/>
+                                <span t-field="doc.kw_amount_residual"/>
+                            </b>
+
+                        </td>
+                        <td style="width: 50%; " align="center">
+                            <t t-if="doc.sale_id.passport">Паспорт якості</t><t t-if="doc.sale_id.passport and doc.sale_id.reklama">, </t><t t-if="doc.sale_id.reklama">Реклама-специфікація</t>
+                            <b>
+                                <div t-field="doc.packing_note"/>
+                            </b>
+                        </td>
+                    </tr>
+                </table>
+<!--                <div class="report-divider"/>-->
+                <table width="100%" cellpadding="0" cellspacing="0">
+                    <tr>
+                        <td style="width: 16%; white-space: nowrap; font-family: Arial, sans-serif;"
+                            class="text-center">
+                            <b>Кількість, шт.</b>
+                        </td>
+                        <td style="width: 50%; font-family: Arial, sans-serif;"
+                            class="text-center">
+                            <b>Смак</b>
+                        </td>
+                        <td style="width: 16%; white-space: nowrap; font-family: Arial, sans-serif;"
+                            class="text-center">
+                            <b>Ціна</b>
+                        </td>
+                        <td style="width: 18%; white-space: nowrap; font-family: Arial, sans-serif;"
+                            class="text-center">
+                            <b>Сума, грн.</b>
+                        </td>
+                    </tr>
+                </table>
+<!--                <table width="100%" cellpadding="0" cellspacing="0">-->
+<!--                    <t t-set="sub_quantity" t-value="0"/>-->
+<!--                    <t t-set="sub_amount" t-value="0"/>-->
+<!--                    <t t-foreach="doc.move_ids_without_package" t-as="line">-->
+<!--                        <t t-set="sub_quantity"-->
+<!--                           t-value="sub_quantity + line.product_uom_qty"/>-->
+<!--                        <t t-set="sub_amount"-->
+<!--                           t-value="sub_amount + line.kw_summ_line"/>-->
+<!--                        <tr>-->
+<!--                            <td style="width: 16%; white-space: nowrap; font-family: Arial, sans-serif; padding: 5px;"-->
+<!--                                align="right">-->
+<!--                                <b>-->
+<!--                                    <span t-field="line.product_uom_qty"-->
+<!--                                          style="text-indent:10px"/>-->
+<!--                                </b>-->
+<!--                            </td>-->
+<!--                            <td style="width: 50%; white-space: nowrap; font-family: Arial, sans-serif; padding: 5px;"-->
+<!--                                align="left">-->
+<!--                                <b>-->
+<!--                                    <span t-field="line.product_id.name"-->
+<!--                                          style="text-indent:10px"/>-->
+<!--                                </b>-->
+<!--                            </td>-->
+<!--                            <td style="width: 16%; white-space: nowrap; font-family: Arial, sans-serif;"-->
+<!--                                class="text-right" align="center">-->
+<!--                                <span t-field="line.kw_price_line"-->
+<!--                                      style="text-indent:10px"/>-->
+<!--                            </td>-->
+<!--                            <td style="width: 18%; white-space: nowrap; font-family: Arial, sans-serif;"-->
+<!--                                class="text-right" align="center">-->
+<!--                                <span t-field="line.kw_summ_line"-->
+<!--                                      style="text-indent:10px"/>-->
+<!--                            </td>-->
+<!--                        </tr>-->
+<!--                    </t>-->
+<!--                </table>-->
+                <table width="100%" cellpadding="0" cellspacing="0">
+                    <t t-set="sub_quantity" t-value="0"/>
+                    <t t-set="sub_amount" t-value="0"/>
+
+                    <t t-foreach="doc.move_ids_without_package.mapped('product_id.categ_id')" t-as="categ">
+                        <tr>
+                            <td colspan="4"><strong><t t-esc="categ.name"/></strong></td>
+                        </tr>
+                        <t t-foreach="doc.move_ids_without_package.filtered(lambda l: l.product_id.categ_id == categ)" t-as="line">
+                            <tr>
+                                <td style="width: 16%; white-space: nowrap; font-family: Arial, sans-serif; padding: 2px;" align="right">
+                                    <b>
+                                        <span t-field="line.product_uom_qty" style="text-indent:10px"/>
+                                    </b>
+                                </td>
+                                <td style="width: 50%; white-space: nowrap; font-family: Arial, sans-serif; padding: 2px;" align="left">
+                                    <b>
+                                        <span t-field="line.product_id.name" style="text-indent:10px"/>
+                                    </b>
+                                </td>
+                                <td style="width: 16%; white-space: nowrap; font-family: Arial, sans-serif;" class="text-right" align="center">
+                                    <span t-field="line.kw_price_line" style="text-indent:10px"/>
+                                </td>
+                                <td style="width: 18%; white-space: nowrap; font-family: Arial, sans-serif;" class="text-right" align="center">
+                                    <span t-field="line.kw_summ_line" style="text-indent:10px"/>
+                                </td>
+                            </tr>
+
+                            <t t-set="sub_quantity" t-value="sub_quantity + line.product_uom_qty"/>
+                            <t t-set="sub_amount" t-value="sub_amount + line.kw_summ_line"/>
+                        </t>
+
+                        <tr>
+                            <td align="right" style="width: 16%; white-space: nowrap; font-family: Arial, sans-serif; padding: 5px;" ><t t-esc="sum(doc.move_ids_without_package.filtered(lambda l: l.product_id.categ_id == categ).mapped('product_qty'))"/></td>
+                            <td colspan="2">Підсумок по категорії: <strong><t t-esc="categ.name"/></strong></td>
+                            <td align="center"><t t-esc="sum(doc.move_ids_without_package.filtered(lambda l: l.product_id.categ_id == categ).mapped('kw_summ_line'))"/></td>
+                        </tr>
+                    </t>
+                </table>
+
+                <table width="100%" cellpadding="0" cellspacing="0">
+                    <tr>
+                        <td style="width: 16%; white-space: nowrap;"
+                            align="center">
+                            <b>
+                                <span t-raw="sub_quantity"
+                                      style="text-indent:10px"/>
+                            </b>
+                        </td>
+                        <td style="width: 50%; white-space: nowrap;"
+                            align="center">
+                            Всього
+                        </td>
+                        <td style="width: 16%; white-space: nowrap;"
+                            class="text-right" align="center">
+                        </td>
+                        <td style="width: 18%; white-space: nowrap;"
+                            class="text-right" align="center">
+                            <span t-raw="sub_amount"
+                                  style="text-indent:10px"/>
+                        </td>
+                    </tr>
+                </table>
+<!--                <table width="100%" cellpadding="0" cellspacing="0">-->
+<!--                    <tr>-->
+<!--                        <td width="100%" align="center">-->
+<!--                            <b>-->
+<!--                                <span t-field="doc.packing_note"/>-->
+<!--                            </b>-->
+<!--                        </td>-->
+<!--                    </tr>-->
+<!--                </table>-->
+            </div>
+        </t>
+    </template>
+
+    <template id="kw_delivery_akt_container">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="doc">
+                <t t-call="kw_delivery_akt.kw_delivery_akt_template"/>
+            </t>
+        </t>
+    </template>
+
+    <template id="kw_delivery_second_akt_container">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="doc">
+                <t t-call="kw_delivery_akt.kw_delivery_second_akt_template"/>
+            </t>
+        </t>
+    </template>
+
+
+    <template id="kw_carrier_akt_template">
+        <table width="100%" cellpadding="0" cellspacing="0">
+            <tr>
+                <td style="width: 25%; padding: 5px;" align="left">
+                    <b>Кур’єр</b>
+                </td>
+                <td style="width: 25%; padding: 5px;" align="center">
+                    <span t-field="docs[0].carrier_id.name"/>
+                </td>
+                <td style="width: 50%; padding: 5px;" align="center">
+                </td>
+            </tr>
+        </table>
+        <table width="100%" cellpadding="0" cellspacing="0">
+            <tr>
+                <td style="width: 4%; padding: 0px;" align="center">
+                    <b>№</b>
+                </td>
+                <td style="width: 17%; padding: 0px;" align="center">
+                    <b>Дата доставки</b>
+                </td>
+                <td style="width: 9%; padding: 0px;" align="center">
+                    <b>Заказ</b>
+                </td>
+                <td style="width: 32%; padding: 0px; " align="center">
+                    <b>Адреса</b>
+                </td>
+                <td style="width: 14%; padding: 0px;" align="center">
+                    <b>Порядок доставки</b>
+                </td>
+                <td style="width: 13.5%; padding: 0px;" align="center">
+                    <b>Сума</b>
+                </td>
+                <td style="width: 10.5%; padding: 0px;" align="center">
+                    <b>Сума кур'єру</b>
+                </td>
+            </tr>
+        </table>
+        <t t-set="sub_amount" t-value="0"/>
+        <t t-foreach="docs" t-as="doc">
+            <t t-set="document_number" t-value="document_number + 1"/>
+            <table width="100%" cellpadding="0" cellspacing="0">
+                <tr>
+                    <td style="width: 4%; padding: 0px;" align="center">
+                        <span t-raw="document_number"
+                              style="text-indent:10px"/>
+                    </td>
+                    <td style="width: 17%; padding: 0px;" align="center">
+                        <span t-field="doc.date_deadline"/>
+                    </td>
+                    <td style="width: 9%; padding: 0px;" align="center">
+                        <span t-field="doc.origin"/>
+                    </td>
+                    <td style="width: 32%; padding: 0px;" align="center">
+                        <span t-field="doc.partner_id.name"/>
+                        <span t-field="doc.delivery_note"/>
+                        <t t-if="doc.is_private_order">
+                            Приватне Замовлення
+                        </t>
+                    </td>
+                    <td style="width: 14%; padding: 0px;" align="center">
+                        <span t-field="doc.carrier_tracking_ref"/>
+                    </td>
+                    <td style="width: 13.5%; padding: 0px;" align="center">
+                        <span t-field="doc.sale_id.amount_total"/>
+                    </td>
+                    <td style="width: 10.5%; padding: 0px;" align="center">
+                        <span t-esc="'{:10.2f}'.format(doc.kw_amount_residual).replace('.',',')"/>
+                        <t t-set="sub_amount" t-value="sub_amount + doc.kw_amount_residual"/>
+
+                    </td>
+                </tr>
+            </table>
+        </t>
+        <table width="100%" cellpadding="0" cellspacing="0">
+            <tr>
+                <td style="width: 4%; padding: 0px;" align="center">
+                </td>
+                <td style="width: 17%; padding: 0px;" align="center">
+                </td>
+                <td style="width: 9%; padding: 0px;" align="center">
+                </td>
+                <td style="width: 32%; padding: 0px;" align="center">
+                </td>
+                <td style="width: 14%; padding: 0px;" align="center">
+                </td>
+                <td style="width: 13.5%; padding: 0px;" align="center">
+                </td>
+                <td style="width: 10.5%; padding: 0px;" align="center">
+                    <span t-esc="'{:10.2f}'.format(sub_amount).replace('.',',')" style="text-indent:10px"/>
+                </td>
+            </tr>
+        </table>
+    </template>
+
+
+    <template id="kw_carrier_akt_container">
+        <t t-call="web.html_container">
+            <t t-call="web.basic_layout">
+                <div class="page">
+                    <t t-set="document_number" t-value="0"/>
+                    <t t-call="kw_delivery_akt.kw_carrier_akt_template"/>
+                </div>
+            </t>
+        </t>
+    </template>
+
+    <template id="delivery_sorting_form">
+        <t t-call="web.basic_layout">
+            <div style="width: 131mm; height: 131mm;margin-left: -15px;margin-right: -20px;font-family: Arial; border: 1px solid #000; padding: 5mm; padding-top: 8mm; box-sizing: border-box; position: relative;">
+                <div style="overflow: hidden;">
+                    <div style="float: left; font-size: 15px; margin-right: 20px; font-weight: bold;">
+                        <span t-field="doc.partner_id.street2"></span>
+                    </div>
+                    <div style="float: right; font-size: 15px; margin-left: 20px; font-weight: bold;">
+                        <span t-field="doc.origin"></span>
+                    </div>
+                    <div style="clear: both;"></div>
+                </div>
+                <div style="font-size: 18px;">
+                    <div style="font-size: 22px; font-weight: bold;"> 
+                        <span t-field="doc.partner_id.street2"></span>
+                        <span t-field="doc.partner_id.name"></span>
+                     </div>                        
+                    <br/>
+                    <span t-field="doc.partner_id.street"></span>
+                    <br/>тел.
+                    <t t-if="doc.partner_id.phone">
+                        <span t-field="doc.partner_id.phone"></span>
+                    </t>
+                    <t t-else="">
+                        <span t-field="doc.partner_id.parent_id.phone"></span>
+                    </t>
+                </div>
+                <div style="font-size: 18px; font-weight: bold;">
+                    <t t-set="total_quantity" t-value="0"/>
+                    <t t-set="total_amount" t-value="0"/>
+                    <t t-foreach="doc.move_ids_without_package" t-as="line">
+                        <t t-set="total_quantity" t-value="total_quantity + line.product_uom_qty"/>
+                        <t t-set="total_amount" t-value="total_amount + (line.product_uom_qty * line.sale_line_id.price_unit)"/> 
+                    </t>
+                    <div>
+                        <span t-esc="int(total_quantity)"/>
+                        шт =
+                        <span t-esc="'{:10.2f}'.format(total_amount).replace('.',',')"/>
+                        грн  
+                        <span t-field="doc.sale_id.payment_term_id.name"></span> 
+                    </div>
+                </div>
+                <div style="font-size: 18px;">
+                    <t t-foreach="doc.get_info_about_category()" t-as="category">
+<!--                        <div> -->
+                            <span t-esc="category[0]"/>
+                            <span t-esc="int(category[1])"/>
+<!--                        </div> -->
+                    </t>
+                </div> 
+<!--                <div style="font-size: 18px; font-weight: bold;"> -->
+<!--                    <span t-field="doc.sale_id.payment_term_id.name"></span> -->
+<!--                </div> -->
+                <div style="font-size: 18px;">
+                    <span t-esc="doc.get_truncate_text(doc.delivery_note)"/>
+                </div>
+                <hr style="border: none; border-top: 1px solid #000;"/>
+                <div style="font-size: 60px; font-weight: bold; position: absolute; bottom: 5mm; left: 5mm; right: 5mm; text-align: center; overflow: hidden; white-space: nowrap;">
+                    <span t-field="doc.origin"></span>
+                    <span t-field="doc.partner_id.street2"></span>
+                </div>
+            </div>
+        </t>
+    </template>
+
+
+    <template id="kw_delivery_akt_sorting_form_container">
+        <!--        <t t-call="web.html_container">-->
+        <t t-foreach="docs" t-as="doc">
+            <t t-call="kw_delivery_akt.delivery_sorting_form"/>
+        </t>
+        <!--        </t>-->
+    </template>
+
+
+</odoo>

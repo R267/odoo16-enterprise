@@ -1,0 +1,2 @@
+- add cron_update_checkbox_shift_info
+- fix next cron call date

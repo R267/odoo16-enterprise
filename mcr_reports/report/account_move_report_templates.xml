@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <template id="kw_invoice_vydn_template" inherit_id="kw_invoice_vydn.kw_invoice_vydn_template">
+        <xpath expr="//t[@t-foreach='doc.invoice_line_ids']" position="attributes">
+            <attribute name="t-foreach">doc.get_summ_line_data()</attribute>
+        </xpath>
+        <xpath expr="//span[@t-field='line.quantity']" position="replace">
+            <span t-esc="line.quantity"/>
+        </xpath>
+        <xpath expr="//span[@t-field='line.price_unit']" position="replace">
+            <span t-esc="line.price_unit"/>
+        </xpath>
+    </template>
+
+</odoo>

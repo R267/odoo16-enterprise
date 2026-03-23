@@ -1,0 +1,100 @@
+<odoo>
+    <record id="kw_delivery_akt_paperformat_a4" model="report.paperformat">
+        <field name="name">Akt Packaging A4</field>
+        <field name="default" eval="True"/>
+        <field name="format">A4</field>
+        <field name="page_height">0</field>
+        <field name="page_width">0</field>
+        <field name="orientation">Portrait</field>
+        <field name="margin_top">7</field>
+        <field name="margin_bottom">10</field>
+        <field name="margin_left">7</field>
+        <field name="margin_right">7</field>
+        <field name="header_line" eval="False"/>
+        <field name="header_spacing">0</field>
+        <field name="dpi">90</field>
+    </record>
+
+    <record id="kw_delivery_akt_paperformat_10x10" model="report.paperformat">
+        <field name="name">Akt Packaging 10x10</field>
+        <field name="default" eval="True"/>
+        <field name="format">custom</field>
+        <field name="page_height">100</field>
+        <field name="page_width">100</field>
+        <field name="orientation">Portrait</field>
+        <field name="margin_top">0</field>
+        <field name="margin_bottom">0</field>
+        <field name="margin_left">0</field>
+        <field name="margin_right">0</field>
+        <field name="header_line" eval="False"/>
+        <field name="disable_shrinking" eval="False"/>
+        <field name="header_spacing">0</field>
+        <field name="dpi">100</field>
+    </record>
+
+
+    <record id="kw_delivery_akt_sale_order_report" model="ir.actions.report">
+        <field name="name">Akt Packaging(2px)</field>
+        <field name="model">stock.picking</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">kw_delivery_akt.kw_delivery_akt_container</field>
+        <field name="report_file">kw_delivery_akt.kw_delivery_akt_container</field>
+        <field name="print_report_name">('Akt - %s' % (object.name)) or 'Akt - %s' % (object.name)</field>
+        <field name="binding_model_id" ref="stock.model_stock_picking"/>
+        <field name="binding_type">report</field>
+        <field name="paperformat_id" ref="kw_delivery_akt.kw_delivery_akt_paperformat_a4"/>
+    </record>
+
+    <record id="kw_delivery_akt_sale_order_second_report" model="ir.actions.report">
+        <field name="name">Akt Packaging(5px)</field>
+        <field name="model">stock.picking</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">kw_delivery_akt.kw_delivery_second_akt_container</field>
+        <field name="report_file">kw_delivery_akt.kw_delivery_second_akt_container</field>
+        <field name="print_report_name">('Akt - %s' % (object.name)) or 'Akt - %s' % (object.name)</field>
+        <field name="binding_model_id" ref="stock.model_stock_picking"/>
+        <field name="binding_type">report</field>
+        <field name="paperformat_id" ref="kw_delivery_akt.kw_delivery_akt_paperformat_a4"/>
+    </record>
+
+    <record id="kw_delivery_akt_sorting_and_delivery_report" model="ir.actions.report">
+        <field name="name">Sorting and Delivery</field>
+        <field name="model">stock.picking</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">kw_delivery_akt.kw_delivery_akt_sorting_form_container</field>
+        <field name="report_file">kw_delivery_akt.kw_delivery_akt_sorting_form_container</field>
+        <field name="print_report_name">('Akt - %s' % (object.name)) or 'Akt - %s' % (object.name)</field>
+        <field name="binding_model_id" ref="stock.model_stock_picking"/>
+        <field name="binding_type">report</field>
+        <field name="paperformat_id" ref="kw_delivery_akt.kw_delivery_akt_paperformat_10x10"/>
+    </record>
+
+
+    <record id="kw_carrier_akt_paperformat_a4" model="report.paperformat">
+        <field name="name">Akt Carrier A4</field>
+        <field name="default" eval="True"/>
+        <field name="format">A4</field>
+        <field name="page_height">0</field>
+        <field name="page_width">0</field>
+        <field name="orientation">Portrait</field>
+        <field name="margin_top">7</field>
+        <field name="margin_bottom">10</field>
+        <field name="margin_left">7</field>
+        <field name="margin_right">7</field>
+        <field name="header_line" eval="False"/>
+        <field name="header_spacing">0</field>
+        <field name="dpi">90</field>
+    </record>
+
+    <record id="kw_carrier_akt_sale_order_report" model="ir.actions.report">
+        <field name="name">Akt Carrier</field>
+        <field name="model">stock.picking</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">kw_delivery_akt.kw_carrier_akt_container</field>
+        <field name="report_file">kw_delivery_akt.kw_carrier_akt_container</field>
+        <field name="print_report_name">('Akt - %s' % (object.name)) or 'Akt - %s' % (object.name)</field>
+        <field name="binding_model_id" ref="stock.model_stock_picking"/>
+        <field name="binding_type">report</field>
+        <field name="paperformat_id" ref="kw_delivery_akt.kw_carrier_akt_paperformat_a4"/>
+    </record>
+</odoo>

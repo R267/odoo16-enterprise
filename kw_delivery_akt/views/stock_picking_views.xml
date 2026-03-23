@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="kw_delivery_akt_stock_picking_form" model="ir.ui.view">
+        <field name="name">kw.stock.picking.form (kw_delivery_akt)</field>
+        <field name="inherit_id" ref="stock.view_picking_form"/>
+        <field name="model">stock.picking</field>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='origin']" position="after">
+                <field name="kw_subquantity"/>
+            </xpath>
+            <xpath expr="//field[@name='partner_id']" position="after">
+                <field name="is_private_order" invisible="0"/>
+                <field name="kw_amount_residual" invisible="0"/>
+            </xpath>
+            <xpath expr="//field[@name='location_id']" position="after">
+                <field name="delivery_note" />
+                <field name="manufacturing_note" />
+                <field name="packing_note" />
+            </xpath>
+            <xpath expr="//field[@name='move_ids_without_package']//tree//field[@name='product_id']"
+                   position="after">
+                <field name="kw_price_line" invisible="1"/>
+                <field name="kw_summ_line"  invsible="1"/>
+            </xpath>
+        </field>
+    </record>
+    <record id="kw_delivery_akt_stock_picking_tree" model="ir.ui.view">
+        <field name="name">kw.delivery.akt.stock.picking.tree (kw_delivery_akt)</field>
+        <field name="inherit_id" ref="stock.vpicktree"/>
+        <field name="model">stock.picking</field>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='partner_id']" position="after">
+                <field name="kw_subquantity"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

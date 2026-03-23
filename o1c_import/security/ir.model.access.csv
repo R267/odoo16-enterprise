@@ -1,0 +1,4 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+
+access_o1c_uuid_user,o1c.uuid.user,o1c_import.model_o1c_uuid,mark_onchange.group_o1c_user,1,0,0,0
+access_o1c_uuid_manager,o1c.uuid.manager,o1c_import.model_o1c_uuid,mark_onchange.group_o1c_manager,1,1,1,1

@@ -1,0 +1,3 @@
+- add checkbox payment method name to the account.journal
+- add checkbox payment method type to the account.journal
+- fix bugs related to the empty payment label

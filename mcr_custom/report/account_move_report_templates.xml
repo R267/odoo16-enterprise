@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <template id="kw_invoice_vydn_template" inherit_id="kw_invoice_vydn.kw_invoice_vydn_template">
+        <xpath expr="//span[@t-field='doc.name']" position="attributes">
+            <attribute name="t-field"/>
+            <attribute name="t-esc">doc.get_invoice_report_number()</attribute>
+        </xpath>
+        <xpath expr="//span[@t-field='doc.kw_contract']" position="replace">
+            <span t-field="doc.dogovir"/>
+        </xpath>
+        <xpath expr="//div[contains(@class, 'page')]/table[2]/tr[last()]/td[last()]/br" position="replace"/>
+        <xpath expr="//div[contains(@class, 'page')]/table[2]/tr[last()]" position="after">
+            <tr>
+                <td align="left" valign="top">
+                    <u>Адреса доставки:</u>
+                </td>
+                <td align="left">
+                    <span t-field="doc.adresa_dostavky"/>
+                </td>
+            </tr>
+        </xpath>
+
+        <!-- Шапка таблиці   **********************************************************-->
+<!--        Оля хоче щоб в друк формі відображалась "ціна з ПДВ". Ось посилання на її ТЗ:-->
+<!--        https://docs.google.com/document/d/1XZkpwWo1pwJA6A1KisJrxnA5cUqqT64o-->
+<!--        Цитата з ТЗ: Сума ПДВ в документі Одоо і в друкованій формі, надрукованої з Одоо можуть відрізнятись!-->
+        <xpath expr="//td[contains(@name, 'th_priceunit')]" position="replace">
+            <td name="th_priceunit" class="text-center">
+                <b>Ціна з ПДВ</b>
+            </td>
+        </xpath>
+
+        <xpath expr="//thead//t[contains(@t-if, 'not doc.invoice_line_ids[0].tax_ids.price_include')]" position="replace">
+            <td name="th_tax" class="text-center">
+                <span>
+                    <b>Ставка ПДВ</b>
+                </span>
+            </td>
+            <td name="th_tax" class="text-center">
+                <span>
+                    <b>Сума ПДВ</b>
+                </span>
+            </td>
+            <td name="th_subtotal" class="text-center">
+                <span>
+                    <b>Сума з ПДВ</b>
+                </span>
+            </td>
+        </xpath>
+
+        <!--  Сума без ПДВ-->
+        <xpath expr="//thead//t[contains(@t-if, 'doc.invoice_line_ids[0].tax_ids.price_include')]" position="replace"/>
+
+        <!--  Рядки **********************************************************-->
+        <xpath expr="//tbody//t[contains(@t-if, 'not doc.invoice_line_ids[0].tax_ids.price_include')]" position="replace">
+            <td name="td_tax_rate"
+                class="text-right o_price_total"
+                align="right">
+                <span t-esc="'{:6.0f}%%'.format(line.tax_rate).replace('.',',')"/>
+            </td>
+            <td name="td_subtotal"
+                class="text-right o_price_total"
+                align="right">
+                <span t-esc="'{:10.2f}'.format(line.tax_amount).replace('.',',')"/>
+            </td>
+        </xpath>
+
+       <xpath expr="//tbody//t[contains(@t-if, 'doc.invoice_line_ids[0].tax_ids.price_include')]" position="replace">
+           <td name="th_subtotal_in_tax"
+                class="text-right o_price_total"
+                align="right">
+                <span t-esc="'{:10.2f}'.format(line.price_total).replace('.',',')"/>
+           </td>
+       </xpath>
+
+    <!--        Тотали   **********************************************************-->
+    <!--        https://docs.google.com/document/d/1XZkpwWo1pwJA6A1KisJrxnA5cUqqT64o-->
+    <!--        5. В підсумковій частині таблиці вивести розраховані суми без ПДВ та суму ПДВ згідно алгоритму.-->
+    <!--        а нижче Алгоритм заокруглення в БАС:-->
+    <!--        2. Розраховуємо суму ПДВ по документу як сума з ПДВ / 120 * 20-->
+       <xpath expr="//table[@id='o_sub_table']//span[contains(@t-esc, '.format(doc.amount_tax)')]" position="replace">
+            <span t-esc="'{:10.2f}'.format(doc.amount_total/6).replace('.',',')"/>
+       </xpath>
+
+       <xpath expr="//table[@id='o_sub_table2']/tr/td//span[contains(@t-esc, '.format(doc.amount_tax)')]" position="replace">
+            <span t-esc="'{:10.2f}'.format(doc.amount_total/6).replace('.',',')"/>
+       </xpath>
+
+        <!--  скорегуємо без ПДВ згідно ТЗ п.5-->
+       <xpath expr="//table[@id='o_sub_table']//span[contains(@t-esc, '.format(doc.amount_untaxed)')]" position="replace">
+            <span t-esc="'{:10.2f}'.format(doc.amount_total - doc.amount_total/6).replace('.',',')"/>
+       </xpath>
+
+    </template>
+
+</odoo>

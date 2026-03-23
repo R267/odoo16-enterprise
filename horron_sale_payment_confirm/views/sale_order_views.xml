@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="view_order_tree_payment_confirm" model="ir.ui.view">
+        <field name="name">sale.order.tree.payment.confirm</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="sale.view_order_tree"/>
+        <field name="arch" type="xml">
+            <field name="user_id" position="after">
+                <field name="payment_confirmed" optional="hide"/>
+                <field name="without_payment" optional="hide"/>
+            </field>
+        </field>
+    </record>
+
+    <record id="view_order_form_payment_confirm" model="ir.ui.view">
+        <field name="name">sale.order.form.payment.confirm</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="sale.view_order_form"/>
+        <field name="arch" type="xml">
+            <field name="payment_term_id" position="after">
+                <field name="payment_confirmed"/>
+                <field name="without_payment"/>
+            </field>
+        </field>
+    </record>
+
+    <record id="action_sale_order_toggle_payment_confirmed" model="ir.actions.server">
+        <field name="name">Toggle: Payment Confirmed (OP)</field>
+        <field name="model_id" ref="sale.model_sale_order"/>
+        <field name="binding_model_id" ref="sale.model_sale_order"/>
+        <field name="binding_type">action</field>
+        <field name="state">code</field>
+        <field name="code">records.action_toggle_payment_confirmed()</field>
+    </record>
+
+    <record id="action_sale_order_toggle_without_payment" model="ir.actions.server">
+        <field name="name">Toggle: Without Payment (BO)</field>
+        <field name="model_id" ref="sale.model_sale_order"/>
+        <field name="binding_model_id" ref="sale.model_sale_order"/>
+        <field name="binding_type">action</field>
+        <field name="state">code</field>
+        <field name="code">records.action_toggle_without_payment()</field>
+    </record>
+
+</odoo>
