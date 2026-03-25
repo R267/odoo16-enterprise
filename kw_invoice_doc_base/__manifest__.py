@@ -1,7 +1,7 @@
 {
     'name': 'Invoice print document for Ukraine',
 
-    'version': '16.0.0.0.1',
+    'version': '16.0.0.0.2',
     'author': 'Kitworks Systems',
     'website': 'https://kitworks.systems/',
     'license': 'OPL-1',

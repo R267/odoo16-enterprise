@@ -14,7 +14,7 @@
                                         <span t-field="doc.name"/>
                                         від
                                         <span t-field="doc.invoice_date"
-                                              t-options="{'format': 'dd MMMM YYYY'}"/>
+                                              t-options="{'format': 'dd MMMM YYYY', 'lang': 'uk_UA'}"/>
                                         року
                                     </span>
                                 </b>
@@ -364,7 +364,7 @@
                             <br/>
                             _________________________________________
                             <br/>
-                            <b><span t-esc="doc.kw_responsible_person.name or ''"/></b><br/>
+                            <b><span t-esc="doc.company_id.partner_id.chief.name if doc.company_id.partner_id.chief else ''"/></b>
                             <sub>* Відповідальний за здійснення господарської
                                 операції
                             </sub>

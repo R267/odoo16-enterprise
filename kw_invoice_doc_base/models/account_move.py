@@ -43,27 +43,31 @@ class AccountMove(models.Model):
         for obj in self:
             obj.kw_amount_ukr_text = '{} {} {:0>2} {}'.format(
                 num2words(int(obj.amount_total), lang='uk'),
-                self.kw_currency_name,
+                obj.kw_currency_name,
                 round(100 * (obj.amount_total - int(obj.amount_total))),
-                self.kw_currency_cent_name,
+                obj.kw_currency_cent_name,
             ).capitalize()
 
     def _compute_kw_taxed_ukr_text(self):
         for obj in self:
+            lines = obj.invoice_line_ids.filtered(
+                lambda l: l.kw_is_added_to_doc and not l.display_type
+            )
+            tax_amount = sum(line.price_total - line.price_subtotal for line in lines)
             obj.kw_taxed_ukr_text = '{} {} {:0>2} {}'.format(
-                num2words(int(obj.amount_tax), lang='uk'),
-                self.kw_currency_name,
-                round(100 * (obj.amount_tax - int(obj.amount_tax))),
-                self.kw_currency_cent_name,
+                num2words(int(tax_amount), lang='uk'),
+                obj.kw_currency_name,
+                round(100 * (tax_amount - int(tax_amount))),
+                obj.kw_currency_cent_name,
             ).capitalize()
 
     def _compute_kw_amount_untaxed_ukr_text(self):
         for obj in self:
             obj.kw_amount_untaxed_ukr_text = '{} {} {:0>2} {}'.format(
                 num2words(int(obj.amount_untaxed), lang='uk'),
-                self.kw_currency_name,
+                obj.kw_currency_name,
                 round(100 * (obj.amount_untaxed - int(obj.amount_untaxed))),
-                self.kw_currency_cent_name,
+                obj.kw_currency_cent_name,
             ).capitalize()
 
     def _compute_kw_currency_name(self):

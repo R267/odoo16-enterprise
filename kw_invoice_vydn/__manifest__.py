@@ -10,7 +10,7 @@
 
     'category': 'Accounting',
     'license': 'LGPL-3',
-    'version': '16.0.0.0.5',
+    'version': '16.0.0.0.6',
 
     'depends': ['account', 'kw_invoice_doc_base', 'kw_discount_sum'],
 
