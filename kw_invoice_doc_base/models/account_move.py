@@ -53,7 +53,16 @@ class AccountMove(models.Model):
             lines = obj.invoice_line_ids.filtered(
                 lambda l: l.kw_is_added_to_doc and not l.display_type
             )
-            tax_amount = sum(line.price_total - line.price_subtotal for line in lines)
+            tax_amount = 0.0
+            for line in lines:
+                taxes = line.tax_ids.compute_all(
+                    line.price_unit,
+                    currency=obj.currency_id,
+                    quantity=line.quantity,
+                    product=line.product_id,
+                    partner=obj.partner_id
+                )
+                tax_amount += sum(t.get('amount', 0.0) for t in taxes.get('taxes', []))
             obj.kw_taxed_ukr_text = '{} {} {:0>2} {}'.format(
                 num2words(int(tax_amount), lang='uk'),
                 obj.kw_currency_name,
